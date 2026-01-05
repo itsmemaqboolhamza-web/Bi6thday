@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hira Rasheed</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .red-bg {
+            background-color: #ff0000;
+        }
+
+        .pink-bg {
+            background-image: url('https://via.placeholder.com/1920x1080/ff69b4/ffffff?text=Pink+Birthday+Background');
+        }
+
+        .pink-heart-bg {
+            background-image: url('https://via.placeholder.com/1920x1080/ffc0cb/ffffff?text=Pink+Hearts');
+        }
+
+        /* Hearts Animation */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hearts::before {
+            content: '❤️';
+            position: absolute;
+            font-size: 50px;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .hearts::after {
+            content: '💖';
+            position: absolute;
+            font-size: 40px;
+            animation: float 6s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Fireworks Animation */
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .fireworks::before {
+            content: '🎆';
+            position: absolute;
+            font-size: 60px;
+            animation: explode 2s infinite;
+        }
+
+        .fireworks::after {
+            content: '✨';
+            position: absolute;
+            font-size: 50px;
+            animation: explode 3s infinite reverse;
+        }
+
+        @keyframes explode {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        #message {
+            color: white;
+            text-align: center;
+            font-size: 2em;
+            z-index: 10;
+        }
+
+        #celebrate-btn {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .cake {
+            width: 400px;
+            height: 300px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cake:hover {
+            transform: scale(1.05);
+        }
+
+        .letter-box {
+            width: 200px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .letter-box:hover {
+            transform: scale(1.1);
+        }
+
+        .final-message {
+            text-align: center;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 50px;
+            border-radius: 20px;
+        }
+
+        .final-message h1 {
+            font-size: 2.5em;
+        }
+
+        .final-message p {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Fireworks and Message -->
+    <div id="page1" class="page active">
+        <div class="background red-bg">
+            <div class="hearts"></div>
+            <div class="fireworks"></div>
+        </div>
+        <div id="message" class="hidden">
+            <h1>Happy Birthday Hira Rasheed✨🤍</h1>
+        </div>
+        <button id="celebrate-btn" class="hidden">Let's Celebrate</button>
+    </div>
+
+    <!-- Page 2: Cake Page -->
+    <div id="page2" class="page">
+        <div class="background pink-bg">
+            <img id="cake" src="https://via.placeholder.com/400x300?text=Cake+with+Candles" alt="Birthday Cake" class="cake">
+        </div>
+    </div>
+
+    <!-- Page 3: Letter Box Page -->
+    <div id="page3" class="page">
+        <div class="background pink-heart-bg">
+            <img id="letter-box" src="https://via.placeholder.com/200x150?text=Letter+Box" alt="Letter Box" class="letter-box">
+        </div>
+    </div>
+
+    <!-- Page 4: Final Message -->
+    <div id="page4" class="page">
+        <div class="background pink-bg">
+            <div class="final-message">
+                <h1>Dear Hira Rasheed,</h1>
+                <p>Wishing you a year filled with love, laughter, and endless joy. May all your dreams come true! 🎉❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            const page4 = document.getElementById('page4');
+            const message = document.getElementById('message');
+            const celebrateBtn = document.getElementById('celebrate-btn');
+            const cake = document.getElementById('cake');
+            const letterBox = document.getElementById('letter-box');
+
+            // Page 1: Show fireworks for 10 seconds, then message and button
+            setTimeout(() => {
+                message.classList.remove('hidden');
+                celebrateBtn.classList.remove('hidden');
+            }, 10000);
+
+            // Button click: Go to Page 2
+            celebrateBtn.addEventListener('click', () => {
+                page1.classList.remove('active');
+                page2.classList.add('active');
+            });
+
+            // Cake click (blow): Go to Page 3
+            cake.addEventListener('click', () => {
+                page2.classList.remove('active');
+                page3.classList.add('active');
+            });
+
+            // Letter box click: Go to Page 4
+            letterBox.addEventListener('click', () => {
+                page3.classList.remove('active');
+                page4.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
